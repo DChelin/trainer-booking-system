@@ -10,3 +10,21 @@
 @media(max-width:1050px){.main-content{padding:0 25px 25px}.booking-layout{grid-template-columns:minmax(0,1.2fr) minmax(285px,.9fr)}.calendar-panel,.form-panel{padding:18px}.date-strip{gap:4px}}
 @media(max-width:760px){.sidebar{width:66px;padding:20px 9px}.brand{padding:0 4px 35px}.brand-mark{height:42px;width:42px}.brand>div:last-child,.nav-label,.nav-item:not(.active){display:none}.nav-item{justify-content:center;padding:12px 0;font-size:0}.nav-item.active{font-size:0}.nav-item svg{height:20px;width:20px}.secure-note{justify-content:center;padding:13px 0}.secure-note span,.profile>div:not(.avatar),.profile>svg{display:none}.profile{justify-content:center;padding:15px 0 0}.main-content{padding:0 16px 22px}.topbar{height:58px}.timezone{font-size:9px}.page-heading{padding:27px 0 20px;align-items:flex-start;gap:10px}.page-heading h1{font-size:24px}.heading-chip{font-size:9px;padding:7px 9px;white-space:nowrap}.booking-layout{grid-template-columns:1fr}.form-placeholder{min-height:230px}.calendar-panel,.form-panel{padding:17px}.date-strip{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.date-cell{padding:9px 1px}.date-cell span,.date-cell small{font-size:9px}.date-cell strong{font-size:15px}.slot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-grid{gap:8px}.stat-card{padding:13px 11px}.stat-card span,.stat-card small{font-size:9px}.stat-card strong{font-size:22px}.add-slot-form{flex-wrap:wrap}.add-slot-form label{min-width:calc(50% - 7px)}.add-slot-form .primary-button{width:100%}.legend{gap:7px}.legend span{font-size:9px}}
 @media(max-width:420px){.sidebar{width:55px;padding-left:6px;padding-right:6px}.brand-mark{width:39px;height:39px}.main-content{padding-left:11px;padding-right:11px}.page-heading h1{font-size:21px}.heading-chip{font-size:8px}.slot-heading{align-items:flex-start;gap:10px;flex-direction:column}.date-cell span,.date-cell small{font-size:8px}.calendar-panel,.form-panel{padding:14px}}
+
+
+/* Supabase connection and authenticated dashboard additions */
+.error-banner{margin-top:14px;padding:11px 13px;background:#fff0ed;border:1px solid #f2d8d2;color:#9a4e40;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;overflow-wrap:anywhere}
+.error-banner button{border:0;background:transparent;color:inherit;display:grid;place-items:center;flex-shrink:0}
+.icon-button{border:0;background:transparent;color:#718077;display:inline-grid;place-items:center;padding:6px;border-radius:6px}
+.icon-button:hover{background:#edf2ed;color:#294634}
+.login-panel{max-width:480px;padding:24px}
+.login-panel .booking-form{max-width:100%}
+.client-private{display:block;font-weight:600;color:#405748}
+.client-private small,.table-sub{display:block;margin-top:4px;font-size:10px;font-weight:400;color:#8b968e}
+.setup-screen{min-height:100vh;background:#f3f6f2;display:grid;place-items:center;padding:22px}
+.setup-card{width:min(100%,480px);background:#fff;border:1px solid #e4eae3;border-radius:15px;padding:34px;box-shadow:0 12px 40px #18372a0d}
+.setup-card .brand-mark{display:grid;place-items:center}
+.setup-card h1{font:800 24px Manrope;color:#1b3426;margin:20px 0 10px}
+.setup-card p{font-size:13px;line-height:1.65;color:#78867c}
+.setup-code{background:#f1f5f0;border-radius:8px;padding:13px;font:11px/2 monospace;color:#41634a}
+@media(max-width:760px){.login-panel{padding:18px}.setup-card{padding:25px}}
