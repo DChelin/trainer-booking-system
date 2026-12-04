@@ -144,7 +144,7 @@ begin
     raise exception 'Please enter a valid name.';
   end if;
   if p_client_email is null or char_length(trim(p_client_email)) not between 5 and 254
-     or trim(p_client_email) !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$' then
+     or trim(p_client_email) !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+[.][A-Z]{2,}$' then
     raise exception 'Please enter a valid email address.';
   end if;
   if p_client_phone is null or char_length(trim(p_client_phone)) not between 5 and 40 then
