@@ -79,17 +79,30 @@ create policy "Trainer creates own settings"
   on public.trainer_settings for insert to authenticated
   with check (user_id = (select auth.uid()));
 
+-- SECURITY DEFINER helper allows the public availability policy to check whether
+-- the trainer is active without granting public access to trainer_settings.
+create or replace function public.is_active_trainer(p_trainer_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1 from public.trainer_settings ts
+    where ts.user_id = p_trainer_id and ts.is_active = true
+  );
+$;
+
+revoke all on function public.is_active_trainer(uuid) from public;
+grant execute on function public.is_active_trainer(uuid) to anon, authenticated;
+
 -- Slot rows contain availability only; no client details are stored here.
 -- Public visitors may read active trainer slots, including booked/blocked status.
 drop policy if exists "Public reads slot availability" on public.availability_slots;
 create policy "Public reads slot availability"
   on public.availability_slots for select to anon, authenticated
-  using (
-    exists (
-      select 1 from public.trainer_settings ts
-      where ts.user_id = availability_slots.trainer_id and ts.is_active = true
-    )
-  );
+  using (public.is_active_trainer(trainer_id));
 
 drop policy if exists "Trainer manages own slots" on public.availability_slots;
 create policy "Trainer manages own slots"
